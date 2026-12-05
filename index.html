@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1020"><meta name="description" content="LiftLog — your personal gym workout and progressive overload tracker"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/liftlog-192.png"><link rel="apple-touch-icon" href="icons/liftlog-192.png">
+<title>LiftLog — Gym Progress Tracker</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c30;--panel2:#1b2740;--line:#2a3855;--text:#edf3ff;--muted:#9aa9c3;--accent:#a3e635;--accent2:#c6f36b;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172440 0,#0b1020 55%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.brand{font-weight:850;font-size:24px;letter-spacing:-1px}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:13px}.tabs{display:flex;gap:8px;margin:20px 0}.tab,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:11px;cursor:pointer;font-weight:650}.tab.active{background:var(--accent);color:#17210a;border-color:var(--accent)}button.primary{background:var(--accent);color:#17210a;border-color:var(--accent)}button.danger{color:#ff9aaa;border-color:#713747;background:#291b2a}.tab:hover,button:hover{filter:brightness(1.1)}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card{background:linear-gradient(160deg,#17223a,#121a2c);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 10px 30px #0002}.card h2{font-size:18px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin-bottom:16px}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select{width:100%;padding:11px 12px;background:#0c1426;border:1px solid var(--line);border-radius:10px;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}.sets{display:flex;flex-direction:column;gap:8px;margin:12px 0}.setrow{display:grid;grid-template-columns:70px 1fr 1fr 38px;gap:8px;align-items:center}.setrow input,.setrow select{min-width:0;width:100%;padding:9px;background:#0c1426;border:1px solid var(--line);border-radius:9px;color:var(--text)}.sethead{display:grid;grid-template-columns:70px 1fr 1fr 38px;gap:8px;color:var(--muted);font-size:11px;padding:0 3px}.pill{font-size:11px;padding:4px 7px;border-radius:20px;background:#26364e;color:#c6d4ec}.exercise{border-top:1px solid var(--line);padding:14px 0}.exercise:first-child{border-top:0}.exercisehead{display:flex;justify-content:space-between;gap:10px;align-items:center}.exercisehead strong{font-size:15px}.muted{color:var(--muted)}.setchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.chip{background:#0c1426;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px}.recommend{border:1px solid #536c2d;background:#1c2b19;border-radius:12px;padding:12px;margin-top:12px}.recommend b{color:var(--accent2)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{background:#0c1426;border:1px solid var(--line);padding:13px;border-radius:12px}.stat strong{display:block;font-size:22px}.stat span{color:var(--muted);font-size:11px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}.historyitem{border-bottom:1px solid var(--line);padding:13px 0}.historyitem:last-child{border:0}.history-actions{display:flex;justify-content:flex-end;margin-top:8px}.history-actions button{font-size:11px;padding:6px 9px}.historytop{display:flex;justify-content:space-between;gap:10px}.historytop b{font-size:14px}.footer{color:var(--muted);font-size:12px;margin-top:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(3,1fr)}.setrow,.sethead{grid-template-columns:64px 1fr 1fr 32px}.card{padding:15px}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><div><div class="brand">LIFT<span>LOG</span></div><div class="tag">Train with evidence. Progress with purpose.</div></div><div class="small"><span id="connectionStatus">Ready for your session</span> · Your training history stays on this device</div></header>
+<div class="tabs"><button class="tab active" data-tab="session">Log session</button><button class="tab" data-tab="history">History & progress</button></div>
+<section id="session">
+<div class="grid">
+<div class="card">
+<h2>New gym session</h2><div class="sub">Record the date, time, exercises and every set.</div>
+<div class="row"><div class="field"><label for="sessionDate">DATE</label><input id="sessionDate" type="date"></div><div class="field"><label for="sessionTime">TIME</label><input id="sessionTime" type="time"></div></div>
+<div class="field"><label for="exerciseName">WORKOUT / EXERCISE</label><input id="exerciseName" list="exerciseOptions" placeholder="e.g. Chest press"><datalist id="exerciseOptions"></datalist></div>
+<div class="small">Add warm-up and working sets separately. Weight is recorded in kg.</div>
+<div class="sethead" style="margin-top:13px"><span>TYPE</span><span>WEIGHT (kg)</span><span>REPS</span><span></span></div>
+<div id="sets" class="sets"></div>
+<div class="row"><button id="addSet">+ Add set</button><button id="addExercise" class="primary">Add exercise</button></div>
+<div id="sessionExercises" style="margin-top:18px"></div>
+<div class="row" style="margin-top:16px"><button id="saveSession" class="primary">Save session</button><button id="clearSession">Clear draft</button></div>
+</div>
+<div class="card">
+<h2>Next-session guide</h2><div class="sub">Use your previous working sets to choose a sensible target.</div>
+<div id="guide"><div class="empty">Save a workout to see your previous lifts and next-session suggestions here.</div></div>
+<div class="footer">Suggestions are prompts, not automatic prescriptions. Increase load only when your reps and technique are solid.</div>
+</div>
+</div>
+</section>
+<section id="history" class="hidden">
+<div class="stats"><div class="stat"><strong id="totalSessions">0</strong><span>SESSIONS LOGGED</span></div><div class="stat"><strong id="totalExercises">0</strong><span>EXERCISE ENTRIES</span></div><div class="stat"><strong id="bestLift">—</strong><span>HEAVIEST WORKING SET</span></div></div>
+<div class="card"><h2>Progress history</h2><div class="sub">Select an exercise to compare your working sets over time.</div><div class="field"><label for="filterExercise">FILTER EXERCISE</label><select id="filterExercise"><option value="">All exercises</option></select></div><div class="row" style="margin:12px 0;flex-wrap:wrap"><button id="exportBackup">Export backup</button><button id="importBackup">Import backup</button><input id="backupFile" type="file" accept="application/json,.json" hidden></div><div class="small" style="margin-bottom:12px">Back up your records regularly. Importing a backup replaces the records currently stored on this device.</div><div id="historyList"></div></div>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='liftlog_sessions_v1'; let draft=[];
+const today=new Date(); $('sessionDate').value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);$('sessionTime').value=today.toTimeString().slice(0,5);
+function getData(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function saveData(data){localStorage.setItem(KEY,JSON.stringify(data))}
+function setRow(type='Working',weight='',reps=''){const d=document.createElement('div');d.className='setrow';d.innerHTML=`<select aria-label="Set type"><option ${type==='Warm-up'?'selected':''}>Warm-up</option><option ${type==='Working'?'selected':''}>Working</option></select><input type="number" min="0" step="0.5" placeholder="e.g. 120" value="${weight}" aria-label="Weight in kg"><input type="number" min="0" step="1" placeholder="e.g. 8" value="${reps}" aria-label="Reps"><button type="button" class="danger" aria-label="Remove set">×</button>`;d.querySelector('button').onclick=()=>{if($('sets').children.length>1)d.remove()};$('sets').append(d)}
+function resetSetForm(){$('sets').innerHTML='';setRow('Warm-up');setRow('Working');setRow('Working')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addExercise(){const name=$('exerciseName').value.trim();if(!name){$('exerciseName').focus();return}const sets=[...$('sets').children].map(r=>({type:r.children[0].value,weight:Number(r.children[1].value),reps:Number(r.children[2].value)}));if(sets.some(s=>!Number.isFinite(s.weight)||!Number.isFinite(s.reps)||s.weight<0||s.reps<1)){alert('Enter a valid weight and at least 1 rep for every set.');return}draft.push({name,sets});renderDraft();$('exerciseName').value='';resetSetForm();updateGuide(name)}
+function renderDraft(){$('sessionExercises').innerHTML=draft.length?'<h3 style="font-size:14px">Exercises in this session</h3>'+draft.map((e,i)=>`<div class="exercise"><div class="exercisehead"><strong>${esc(e.name)}</strong><button class="danger" data-remove="${i}">Remove</button></div><div class="setchips">${e.sets.map((s,j)=>`<span class="chip">${s.type==='Warm-up'?'WU':'WORK'} · ${s.weight} kg × ${s.reps}</span>`).join('')}</div></div>`).join(''):'';document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{draft.splice(+b.dataset.remove,1);renderDraft()})}
+function saveSession(){if(!draft.length){alert('Add at least one exercise first.');return}const data=getData();data.push({id:Date.now(),date:$('sessionDate').value,time:$('sessionTime').value,exercises:draft});data.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));saveData(data);draft=[];renderDraft();renderGuide();renderHistory();alert('Session saved. Your progress history has been updated.')}
+function latestFor(name){const data=getData().slice().reverse();for(const s of data){const e=s.exercises.find(x=>x.name.toLowerCase()===name.toLowerCase());if(e)return {session:s,exercise:e}}return null}
+function suggestion(e){const work=e.sets.filter(s=>s.type==='Working');if(!work.length)return 'No working sets recorded.';const max= Math.max(...work.map(s=>s.weight));const top=work.filter(s=>s.weight===max);const reps=Math.max(...top.map(s=>s.reps));let msg=`Last top working set: ${max} kg × ${reps} reps.`;if(top.some(s=>s.reps>=10))msg+=` Consider a small load increase next time (around 2–2.5 kg, or the smallest available increment), aiming to stay in your target rep range.`;else if(top.some(s=>s.reps>=6))msg+=` Try to match ${max} kg and add 1 rep where possible. Once you reach the top of your target rep range on all working sets with good form, increase the load slightly.`;else msg+=` Repeat the load and build reps gradually before increasing weight.`;return msg}
+function updateGuide(name){const prev=latestFor(name);if(!prev){$('guide').innerHTML=`<div class="empty">No previous ${esc(name)} session found. This will become your baseline once saved.</div>`;return}$('guide').innerHTML=`<div class="recommend"><b>${esc(name)}</b><div class="small">${prev.session.date} · ${prev.session.time||''}</div><p>${suggestion(prev.exercise)}</p><div class="setchips">${prev.exercise.sets.map(s=>`<span class="chip">${s.type==='Warm-up'?'WU':'WORK'} · ${s.weight} kg × ${s.reps}</span>`).join('')}</div></div>`}
+function renderGuide(){const data=getData();const last=data.at(-1);if(!last){$('guide').innerHTML='<div class="empty">Save a workout to see your previous lifts and next-session suggestions here.</div>';return}const names=last.exercises.map(e=>e.name);$('guide').innerHTML=names.map(n=>{const p=latestFor(n);return `<div class="recommend"><b>${esc(n)}</b><div class="small">${p.session.date} · ${p.session.time||''}</div><p>${suggestion(p.exercise)}</p><div class="setchips">${p.exercise.sets.map(s=>`<span class="chip">${s.type==='Warm-up'?'WU':'WORK'} · ${s.weight} kg × ${s.reps}</span>`).join('')}</div></div>`}).join('')}
+function deleteLift(sessionId, exerciseIndex){
+if(!confirm('Delete this exercise and all its sets from this session? This cannot be undone.'))return;
+const data=getData();const session=data.find(s=>s.id===sessionId);if(!session)return;
+session.exercises.splice(exerciseIndex,1);
+const updated=session.exercises.length?data.filter(s=>s.exercises.length):data.filter(s=>s.id!==sessionId);
+saveData(updated);fillOptions();renderGuide();renderHistory();
+}
+function renderHistory(){
+const data=getData();
+const names=[...new Set(data.flatMap(s=>s.exercises.map(e=>e.name)))].sort();
+const current=$('filterExercise').value;
+$('filterExercise').innerHTML='<option value="">All exercises</option>'+names.map(n=>`<option>${esc(n)}</option>`).join('');
+$('filterExercise').value=names.includes(current)?current:'';
+$('totalSessions').textContent=data.length;
+$('totalExercises').textContent=data.reduce((n,s)=>n+s.exercises.length,0);
+const max=data.flatMap(s=>s.exercises.flatMap(e=>e.sets.filter(x=>x.type==='Working').map(x=>x.weight)));
+$('bestLift').textContent=max.length?Math.max(...max)+' kg':'—';
+const filter=$('filterExercise').value;
+const entries=data.slice().reverse().flatMap(s=>s.exercises.map((e,index)=>({s,e,index})).filter(({e})=>!filter||e.name===filter));
+$('historyList').innerHTML=entries.length?entries.map(({s,e,index})=>`<div class="historyitem">
+<div class="historytop"><b>${esc(e.name)}</b><span class="small">${s.date} · ${s.time||''}</span></div>
+<div class="setchips">${e.sets.map(x=>`<span class="chip">${x.type==='Warm-up'?'WU':'WORK'} · ${x.weight} kg × ${x.reps}</span>`).join('')}</div>
+<div class="history-actions"><button type="button" class="danger" data-delete-session="${s.id}" data-delete-exercise="${index}">Delete this lift</button></div>
+</div>`).join(''):'<div class="empty">No sessions match this filter yet.</div>';
+document.querySelectorAll('[data-delete-session]').forEach(button=>button.onclick=()=>deleteLift(Number(button.dataset.deleteSession),Number(button.dataset.deleteExercise)));
+}
+
+function exportBackup(){
+ const payload={app:"LiftLog",version:1,exportedAt:new Date().toISOString(),sessions:getData()};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="liftlog-backup-"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function importBackupFile(file){
+ if(!file)return;const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const parsed=JSON.parse(reader.result);
+   const sessions=Array.isArray(parsed)?parsed:parsed.sessions;
+   if(!Array.isArray(sessions)||sessions.some(s=>!s||!Array.isArray(s.exercises)||!s.exercises.every(e=>e&&typeof e.name==="string"&&Array.isArray(e.sets)&&e.sets.every(x=>x&&Number.isFinite(Number(x.weight))&&Number.isFinite(Number(x.reps))&&["Warm-up","Working"].includes(x.type))))){
+    throw new Error("This file does not look like a valid LiftLog backup.");
+   }
+   if(!confirm("Import this backup and replace the workout history currently stored on this device?"))return;
+   saveData(sessions);fillOptions();renderGuide();renderHistory();alert("Backup imported successfully.");
+  }catch(err){alert("Could not import backup: "+err.message)}
+ };
+ reader.readAsText(file);
+}
+$("exportBackup").onclick=exportBackup;
+$("importBackup").onclick=()=>$("backupFile").click();
+$("backupFile").onchange=e=>{importBackupFile(e.target.files[0]);e.target.value=""};
+
+// Ask the browser to protect this app's local workout data from routine storage cleanup.
+if(navigator.storage&&navigator.storage.persist){
+ navigator.storage.persist().catch(()=>{});
+}
+// Register offline app shell caching. HTTPS (or localhost) is required for service workers.
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('session').classList.toggle('hidden',b.dataset.tab!=='session');$('history').classList.toggle('hidden',b.dataset.tab!=='history');renderHistory()});
+$('addSet').onclick=()=>setRow();$('addExercise').onclick=addExercise;$('saveSession').onclick=saveSession;$('clearSession').onclick=()=>{draft=[];renderDraft();resetSetForm()};$('filterExercise').onchange=renderHistory;
+$('exerciseName').addEventListener('change',e=>updateGuide(e.target.value.trim()));
+function fillOptions(){const names=[...new Set(getData().flatMap(s=>s.exercises.map(e=>e.name)))];$('exerciseOptions').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('')}
+function updateConnectionStatus(){
+ const el=$("connectionStatus");if(el)el.textContent=navigator.onLine?"Ready for your session":"Offline mode — workouts can still be logged";
+}
+window.addEventListener("online",updateConnectionStatus);window.addEventListener("offline",updateConnectionStatus);updateConnectionStatus();
+resetSetForm();fillOptions();const originalSave=saveSession;$('saveSession').onclick=()=>{originalSave();fillOptions()};renderGuide();renderHistory();
+</script></body></html>
